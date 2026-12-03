@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Poker des Neuneux · Historique 2020–2026</title>
+  <style>
+    :root { --bg:#0b0f17;--surface:#121826;--surface-2:#192234;--border:#263147;--text:#f1f5f9;--muted:#94a3b8;--accent:#10b981;--gold:#f59e0b;--danger:#ef4444;--shadow:0 8px 24px rgba(0,0,0,.35); }
+    body.light { --bg:#f8fafc;--surface:#fff;--surface-2:#f1f5f9;--border:#e2e8f0;--text:#0f172a;--muted:#64748b;--accent:#059669;--gold:#d97706;--danger:#dc2626;--shadow:0 4px 16px rgba(15,23,42,.06); }
+    * { box-sizing:border-box; }
+    body { margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;-webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1140px;margin:0 auto;padding:20px 16px 64px; }
+    header { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid var(--border); }
+    h1 { margin:0;font-size:clamp(1.4rem,3vw,1.9rem);letter-spacing:-.02em;display:flex;align-items:center;gap:10px; }
+    .subtitle { color:var(--muted);font-size:.9rem;margin-top:3px; }
+    .btn { background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 12px;font-size:.84rem;font-weight:500;cursor:pointer;transition:all .15s; }
+    .btn:hover { border-color:var(--accent); }
+    .btn.active { background:var(--accent);color:#fff;border-color:var(--accent); }
+    .kpi-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px; }
+    .card { background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;box-shadow:var(--shadow); }
+    .kpi-label { font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em; }
+    .kpi-val { font-size:1.45rem;font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums; }
+    .trophy-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-bottom:22px; }
+    .trophy { background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start; }
+    .trophy-icon { font-size:1.65rem;line-height:1; }
+    .trophy-title { font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em; }
+    .trophy-name { font-size:1.05rem;font-weight:700;margin:2px 0; }
+    .trophy-desc { font-size:.82rem;color:var(--muted); }
+    .section { margin-bottom:22px; }
+    .section-head { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px; }
+    .section-title { margin:0;font-size:1.08rem;font-weight:700; }
+    .controls { display:flex;flex-wrap:wrap;gap:6px;align-items:center; }
+    .pill { display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface-2);font-size:.8rem;cursor:pointer;user-select:none;transition:opacity .15s; }
+    .pill.off { opacity:.35; }
+    .dot { width:9px;height:9px;border-radius:50%;display:inline-block; }
+    .chart-box { position:relative;width:100%;height:340px; }
+    canvas { width:100%;height:100%;display:block; }
+    .tooltip { position:absolute;pointer-events:none;display:none;background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:10px 12px;font-size:.8rem;box-shadow:var(--shadow);z-index:20;min-width:195px;max-width:280px; }
+    .table-wrap { overflow-x:auto;-webkit-overflow-scrolling:touch; }
+    table { width:100%;border-collapse:collapse;font-size:.86rem;font-variant-numeric:tabular-nums; }
+    th,td { padding:9px 10px;border-bottom:1px solid var(--border);text-align:right;white-space:nowrap; }
+    th:first-child,td:first-child { text-align:left; }
+    th { color:var(--muted);font-weight:600;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em;cursor:pointer;user-select:none; }
+    th:hover { color:var(--text); }
+    tr:hover td { background:var(--surface-2); }
+    .pos { color:var(--accent);font-weight:600; }
+    .neg { color:var(--danger);font-weight:600; }
+    .badge { display:inline-block;padding:2px 7px;border-radius:999px;font-size:.76rem;font-weight:600; }
+    .b1 { background:rgba(245,158,11,.18);color:#fbbf24; }
+    .b2 { background:rgba(148,163,184,.18);color:#cbd5e1; }
+    body.light .b1 { color:#b45309; }
+    body.light .b2 { color:#475569; }
+    input[type="search"],select { background:var(--surface-2);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:7px 11px;font-size:.84rem;outline:none; }
+    input[type="search"]:focus,select:focus { border-color:var(--accent); }
+    a { color:var(--accent);text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .rank-list { display:flex;flex-wrap:wrap;gap:6px;white-space:normal; }
+    .rank-chip { font-size:.76rem;padding:2px 7px;border-radius:6px;background:var(--surface-2);border:1px solid var(--border); }
+    .rank-chip.r1 { border-color:rgba(245,158,11,.55);font-weight:600; }
+    footer { text-align:center;color:var(--muted);font-size:.8rem;margin-top:32px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>♠️ Poker des Neuneux</h1>
+        <div class="subtitle">Historique complet Winamax · 68 soirées privées du 06/04/2020 au 02/12/2026 (Buy-in 5 €)</div>
+      </div>
+      <div class="controls"><button id="theme-btn" class="btn">☀️ Mode clair</button></div>
+    </header>
+    <div class="kpi-grid" id="kpis"></div>
+    <div class="trophy-grid" id="trophies"></div>
+    <div class="card section">
+      <div class="section-head">
+        <h2 class="section-title">📈 Évolution des gains nets cumulés (€)</h2>
+        <div class="controls" id="period-btns">
+          <button class="btn active" data-period="all">Tout (2020–2026)</button>
+          <button class="btn" data-period="recent">2023–2026</button>
+          <button class="btn" data-period="2020">2020</button><button class="btn" data-period="2021">2021</button>
+          <button class="btn" data-period="2022">2022</button><button class="btn" data-period="2023">2023</button>
+          <button class="btn" data-period="2024">2024</button><button class="btn" data-period="2025">2025</button>
+          <button class="btn" data-period="2026">2026</button>
+        </div>
+      </div>
+      <div class="controls" id="player-pills" style="margin-bottom:12px;"></div>
+      <div class="chart-box"><canvas id="cum-chart"></canvas><div id="cum-tip" class="tooltip"></div></div>
+    </div>
+    <div class="card section">
+      <div class="section-head"><h2 class="section-title">🏆 Classement général (cliquez sur une colonne pour trier)</h2></div>
+      <div class="table-wrap">
+        <table id="standings-table">
+          <thead><tr>
+            <th data-col="player">Joueur</th><th data-col="games">Parties</th><th data-col="wins">Victoires</th>
+            <th data-col="winRate">% Win</th><th data-col="second">2e places</th><th data-col="itm">ITM</th>
+            <th data-col="itmRate">% ITM</th><th data-col="last">Dernier</th><th data-col="avgRank">Rang moy.</th>
+            <th data-col="gain">Gains</th><th data-col="net">Bilan net ▼</th><th data-col="roi">ROI</th>
+            <th data-col="maxW">Série W</th><th data-col="maxDry">Disette</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card section">
+      <div class="section-head">
+        <h2 class="section-title">📅 Bilan par année</h2>
+        <div class="controls">
+          <button id="yr-net-btn" class="btn active">Bilan net (€)</button>
+          <button id="yr-win-btn" class="btn">Victoires</button>
+        </div>
+      </div>
+      <div class="chart-box" style="height:270px;margin-bottom:16px;"><canvas id="year-chart"></canvas></div>
+      <div class="table-wrap"><table id="year-table"><thead></thead><tbody></tbody></table></div>
+    </div>
+    <div class="card section">
+      <div class="section-head">
+        <h2 class="section-title">🃏 Historique des 68 soirées</h2>
+        <div class="controls">
+          <input type="search" id="search-input" placeholder="Rechercher un nom de tournoi..." />
+          <select id="filter-year"><option value="">Toutes les années</option></select>
+          <select id="filter-winner"><option value="">Tous les vainqueurs</option></select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="history-table">
+          <thead><tr><th>#</th><th>Date</th><th style="text-align:left">Nom du tournoi</th><th style="text-align:left">Classement complet</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <footer>Données extraites de l'historique officiel Winamax · <code>teauphe</code> et <code>defiplusedge</code> sont regroupés (changement de pseudo en janvier 2021).</footer>
+  </div>
+  <script>
+    const P_NAMES = ["raspail1", "teauphe / defiplusedge", "PokeAs", "thefunkybud", "VraiOuille", "Invité"];
+    const RAW = [["345110502","06/04/2020","weekendneuneu",[[0,14.63],[4,7.87],[1,0.0],[2,0.0],[3,0.0]]],["348587344","13/04/2020","Neuneux à palma avec tokyo",[[2,17.55],[3,9.45],[5,0.0],[1,0.0],[4,0.0],[0,0.0]]],["351528128","20/04/2020","Neuneux à palma avec tokyo",[[0,17.55],[4,9.45],[3,0.0],[1,0.0],[2,0.0],[5,0.0]]],["354704795","27/04/2020","Neuneux a palma tranquil paisib stab",[[0,17.55],[4,9.45],[3,0.0],[2,0.0],[1,0.0],[5,0.0]]],["357906620","04/05/2020","Neuneu a Palma avec la soeur de JB",[[4,14.63],[1,7.87],[0,0.0],[2,0.0],[3,0.0]]],["360712725","11/05/2020","Neuneux à Pamiers sinon",[[1,14.63],[2,7.87],[4,0.0],[3,0.0],[0,0.0]]],["363359802","18/05/2020","Neuneux en quatorzaine a Palma",[[4,14.63],[3,7.87],[1,0.0],[0,0.0],[2,0.0]]],["365226705","25/05/2020","Neuneux à Palma en 2021",[[0,14.63],[4,7.87],[3,0.0],[1,0.0],[2,0.0]]],["367112565","01/06/2020","Neuneux experts",[[1,14.63],[3,7.87],[2,0.0],[0,0.0],[4,0.0]]],["368709537","08/06/2020","Neuneux à Palma de la Costa brava",[[1,14.63],[4,7.87],[3,0.0],[0,0.0],[2,0.0]]],["370683484","15/06/2020","Les neuneux et orang outang",[[0,14.63],[3,7.87],[2,0.0],[4,0.0],[1,0.0]]],["372364241","22/06/2020","Neuneux tout court",[[0,14.63],[3,7.87],[1,0.0],[4,0.0],[2,0.0]]],["373876941","29/06/2020","Neuneux addict",[[2,14.63],[4,7.87],[1,0.0],[0,0.0],[3,0.0]]],["396245063","08/10/2020","Neuneux thalassa",[[0,14.63],[3,7.87],[1,0.0],[2,0.0],[4,0.0]]],["404327420","05/11/2020","Neuneux Trump out",[[0,14.63],[1,7.87],[3,0.0],[2,0.0],[4,0.0]]],["413488398","03/12/2020","Neuneux recommandent le domaine lajibe",[[0,14.63],[4,7.87],[3,0.0],[1,0.0],[2,0.0]]],["426191696","07/01/2021","Neuneux fêtent 2021",[[1,14.63],[3,7.87],[0,0.0],[2,0.0],[4,0.0]]],["434913143","04/02/2021","Neuneux préparent un teuf de ouf",[[1,18.0],[4,0.0],[0,0.0],[2,0.0]]],["443123636","04/03/2021","Neuneux fêtent anniversaire de Ouille",[[3,14.63],[0,7.87],[1,0.0],[4,0.0],[2,0.0]]],["452329104","01/04/2021","Neuneux veulent défoncer Bud la chatte",[[3,14.63],[4,7.87],[0,0.0],[2,0.0],[1,0.0]]],["454455260","08/04/2021","Neuneux veulent fermer la gueule à bud",[[0,14.63],[1,7.87],[3,0.0],[4,0.0],[2,0.0]]],["456333314","15/04/2021","Neuneux veulent quand même défoncer Bud",[[2,14.63],[3,7.87],[4,0.0],[0,0.0],[1,0.0]]],["458237778","22/04/2021","Neuneux affrontent la chatte",[[0,18.0],[2,0.0],[4,0.0],[3,0.0]]],["461643668","06/05/2021","Neuneux se vaccinent pour aller à Palma",[[0,14.63],[4,7.87],[3,0.0],[2,0.0],[1,0.0]]],["469743190","09/06/2021","Neuneux veulent chatter aux pronostics euro",[[0,14.63],[4,7.87],[3,0.0],[1,0.0],[2,0.0]]],["475070091","01/07/2021","Neuneux veulent péter la gueulle de MBAPPE",[[0,18.0],[3,0.0],[4,0.0],[1,0.0]]],["488553777","02/09/2021","Neuneux font le haka",[[0,14.63],[3,7.87],[4,0.0],[1,0.0],[2,0.0]]],["496095640","07/10/2021","Neuneux sont aussi rigolos que BIGARD",[[4,14.63],[2,7.87],[0,0.0],[3,0.0],[1,0.0]]],["510244535","02/12/2021","Neuneux vont défoncer Nadia",[[1,14.63],[2,7.87],[4,0.0],[3,0.0],[0,0.0]]],["520380359","06/01/2022","Nouvelle année qui commence bien pourri",[[0,14.63],[2,7.87],[1,0.0],[4,0.0],[3,0.0]]],["528096288","03/02/2022","Les pigeons sont de retour",[[2,14.63],[1,7.87],[0,0.0],[4,0.0],[3,0.0]]],["535863001","03/03/2022","Neuneux aussi font la guerre",[[0,18.0],[1,0.0],[3,0.0],[4,0.0]]],["545319420","07/04/2022","Neuneux chauffent les boules",[[0,14.63],[2,7.87],[3,0.0],[1,0.0],[4,0.0]]],["553136680","12/05/2022","Neuneux en mode summer body",[[1,14.63],[0,7.87],[4,0.0],[3,0.0],[2,0.0]]],["558943656","09/06/2022","Les Neuneux vont serrer la pince à JUL",[[0,14.63],[1,7.87],[2,0.0],[4,0.0],[3,0.0]]],["577506162","01/09/2022","Rentrée des neuneux",[[0,14.63],[1,7.87],[4,0.0],[3,0.0],[2,0.0]]],["599046246","10/11/2022","Neuneux ne vont pas au Qatar",[[2,18.0],[1,0.0],[0,0.0],[4,0.0]]],["606596090","01/12/2022","Neuneux filent leur fric à Raspail",[[0,14.63],[1,7.87],[3,0.0],[2,0.0],[4,0.0]]],["618956015","05/01/2023","Bonne année les neuneux",[[0,14.63],[4,7.87],[3,0.0],[1,0.0],[2,0.0]]],["628501735","02/02/2023","Neuneux donnent leur fric à Raspail",[[1,14.63],[3,7.87],[2,0.0],[4,0.0],[0,0.0]]],["638597408","02/03/2023","Neuneux au ski",[[0,14.63],[3,7.87],[2,0.0],[4,0.0],[1,0.0]]],["650763112","06/04/2023","Neuneux préparent Pâques",[[1,14.63],[2,7.87],[3,0.0],[0,0.0],[4,0.0]]],["665466729","25/05/2023","Neuneux doivent préparer le we",[[1,14.63],[3,7.87],[4,0.0],[2,0.0],[0,0.0]]],["695557340","07/09/2023","Neuneux préparent la foire aux vins",[[0,14.63],[1,7.87],[2,0.0],[4,0.0],[3,0.0]]],["704636012","04/10/2023","Neuneux se font plaquer",[[1,14.63],[3,7.87],[4,0.0],[2,0.0],[0,0.0]]],["718249831","09/11/2023","Neuneux ont froid sa mère",[[0,18.0],[3,0.0],[2,0.0],[4,0.0]]],["728379072","07/12/2023","Neuneux aiment les Birkenstock",[[4,14.63],[1,7.87],[0,0.0],[3,0.0],[2,0.0]]],["750114941","01/02/2024","Neuneu et Bruno au stage defiplus",[[1,14.63],[2,7.87],[3,0.0],[4,0.0],[0,0.0]]],["764586729","07/03/2024","Neuneux préparent le week end en passant",[[0,14.63],[2,7.87],[3,0.0],[4,0.0],[1,0.0]]],["786441046","02/05/2024","Neuneux chauffent le 3e âge",[[1,14.63],[3,7.87],[0,0.0],[4,0.0],[2,0.0]]],["801700071","13/06/2024","Neuneux portent plainte pour faire les JO",[[1,9.0],[3,0.0],[0,0.0],[4,0.0]]],["833220790","05/09/2024","Neuneux aux JO",[[1,14.63],[4,7.87],[0,0.0],[3,0.0],[2,0.0]]],["859284725","07/11/2024","Neuneux Halloween",[[0,18.0],[2,0.0],[1,0.0],[4,0.0]]],["871185792","05/12/2024","Neuneux préparent les kdo",[[2,14.63],[0,7.87],[1,0.0],[4,0.0],[3,0.0]]],["886592140","09/01/2025","Neuneux rendent hommage Charlie jmlp",[[2,18.0],[3,0.0],[4,0.0],[0,0.0]]],["899412850","06/02/2025","Neuneux préparent week-end finfins",[[2,13.5],[0,0.0],[4,0.0]]],["911346022","05/03/2025","Neuneux préparent leur dernier week end",[[0,18.0],[1,0.0],[4,0.0],[2,0.0]]],["948247486","05/06/2025","Neuneux qui font pas du bad",[[0,18.0],[3,0.0],[2,0.0],[4,0.0]]],["984302002","03/09/2025","Neuneux reprennent l école",[[1,14.63],[4,7.87],[2,0.0],[3,0.0],[0,0.0]]],["997287547","02/10/2025","Neuneu foire aux vins",[[0,18.0],[2,0.0],[3,0.0],[4,0.0]]],["1014198334","05/11/2025","Neuneux retour vacances",[[1,18.0],[4,0.0],[2,0.0],[0,0.0]]],["1030492468","11/12/2025","Neuneux préparent Noël",[[0,18.0],[2,0.0],[4,0.0],[3,0.0]]],["1043337919","07/01/2026","Neuneu nouvelle année",[[2,14.63],[1,7.87],[3,0.0],[4,0.0],[0,0.0]]],["1088691335","02/04/2026","Neuneux fêtent Pâques",[[1,18.0],[0,0.0],[4,0.0],[2,0.0]]],["1120873992","03/06/2026","Neuneux Summer body",[[0,18.0],[3,0.0],[4,0.0],[2,0.0]]],["1177621859","03/09/2026","Neuneux font la rentrée scolaire",[[1,14.63],[2,7.87],[3,0.0],[0,0.0],[4,0.0]]],["1214059127","04/11/2026","Neuneux vétéran chili Halloween",[[0,18.0],[2,0.0],[4,0.0],[1,0.0]]],["1229296308","02/12/2026","Neuneux préparent Noël",[[1,18.0],[2,0.0],[4,0.0],[0,0.0]]]];
+    const GAMES = RAW.map(([id, date, name, rk], i) => ({
+      n: i + 1, id, date, year: date.split("/")[2], name,
+      url: "https://www.winamax.fr/poker/tournament.php?ID=" + id,
+      entries: rk.length,
+      ranking: rk.map(([pi, gain], j) => ({ rank: j + 1, player: P_NAMES[pi], gain }))
+    }));
+    const PLAYERS = [
+      { id: "raspail1", color: "#10b981" },
+      { id: "teauphe / defiplusedge", color: "#3b82f6" },
+      { id: "PokeAs", color: "#f59e0b" },
+      { id: "thefunkybud", color: "#a855f7" },
+      { id: "VraiOuille", color: "#ef4444" }
+    ];
+    const YEARS = ["2020","2021","2022","2023","2024","2025","2026"];
+    const fmtEur = v => (v > 0 ? "+" : "") + v.toFixed(2).replace(".", ",") + " €";
+    const fmtPlainEur = v => v.toFixed(2).replace(".", ",") + " €";
+
+    function computeStats() {
+      const map = {};
+      PLAYERS.forEach(p => {
+        map[p.id] = { player: p.id, color: p.color, games:0, wins:0, second:0, itm:0, last:0, rankSum:0, buyin:0, gain:0, net:0, wStreak:0, maxW:0, dStreak:0, maxDry:0, byYearNet:{}, byYearWins:{} };
+      });
+      let totalBuyins = 0, totalGains = 0, totalRake = 0;
+      GAMES.forEach(g => {
+        totalBuyins += g.entries * 5; totalRake += g.entries * 0.5;
+        g.ranking.forEach(r => {
+          totalGains += r.gain;
+          const st = map[r.player]; if (!st) return;
+          const net = Math.round((r.gain - 5) * 100) / 100;
+          st.games++; st.buyin += 5;
+          st.gain = Math.round((st.gain + r.gain) * 100) / 100;
+          st.net = Math.round((st.net + net) * 100) / 100;
+          st.rankSum += r.rank;
+          st.byYearNet[g.year] = Math.round(((st.byYearNet[g.year] || 0) + net) * 100) / 100;
+          if (r.rank === 1) { st.wins++; st.byYearWins[g.year] = (st.byYearWins[g.year] || 0) + 1; st.wStreak++; st.maxW = Math.max(st.maxW, st.wStreak); st.dStreak = 0; }
+          else { st.wStreak = 0; st.dStreak++; st.maxDry = Math.max(st.maxDry, st.dStreak); }
+          if (r.rank === 2) st.second++;
+          if (r.gain > 0) st.itm++;
+          if (r.rank === g.entries) st.last++;
+        });
+      });
+      return {
+        rows: Object.values(map).map(st => ({ ...st, winRate: st.games ? st.wins/st.games*100 : 0, itmRate: st.games ? st.itm/st.games*100 : 0, avgRank: st.games ? st.rankSum/st.games : 0, roi: st.buyin ? st.net/st.buyin*100 : 0 })),
+        totalBuyins, totalGains, totalRake
+      };
+    }
+    const STATS = computeStats();
+
+    document.getElementById("kpis").innerHTML = [
+      ["Soirées jouées", GAMES.length], ["Période", "Avr 2020 → Déc 2026"],
+      ["Total buy-ins", fmtPlainEur(STATS.totalBuyins)], ["Prizepools distribués", fmtPlainEur(STATS.totalGains)],
+      ["Rake Winamax (0,50 €)", fmtPlainEur(STATS.totalRake)]
+    ].map(([l,v]) => '<div class="card"><div class="kpi-label">' + l + '</div><div class="kpi-val">' + v + '</div></div>').join("");
+
+    const byNet = [...STATS.rows].sort((a,b) => b.net - a.net);
+    const poulidor = [...STATS.rows].sort((a,b) => b.second - a.second)[0];
+    const lanterne = [...STATS.rows].sort((a,b) => b.last - a.last)[0];
+    document.getElementById("trophies").innerHTML = [
+      ["🏆","Boss des Neuneux",byNet[0].player, byNet[0].wins + " victoires (" + byNet[0].winRate.toFixed(1) + "%) · " + fmtEur(byNet[0].net) + " · Positif 7 années sur 7"],
+      ["📈","Meilleure progression",byNet[1].player, byNet[1].wins + " victoires · " + fmtEur(byNet[1].net) + " · Leader sur 2023–2026 (+103,28 €)"],
+      ["🥈","Poulidor d'Or",poulidor.player, poulidor.second + " deuxièmes places (record) · Disette de " + poulidor.maxDry + " parties sans gagner"],
+      ["🏮","Lanterne Rouge",lanterne.player, lanterne.last + " dernières places sur " + lanterne.games + " parties (mais " + lanterne.wins + " victoires !)"]
+    ].map(([ic,t,n,d]) => '<div class="trophy"><div class="trophy-icon">' + ic + '</div><div><div class="trophy-title">' + t + '</div><div class="trophy-name">' + n + '</div><div class="trophy-desc">' + d + '</div></div></div>').join("");
+
+    let activePlayers = new Set(PLAYERS.map(p => p.id)), activePeriod = "all", hoverIdx = -1;
+    const pillsEl = document.getElementById("player-pills");
+    function renderPills() {
+      pillsEl.innerHTML = PLAYERS.map(p => '<span class="pill ' + (activePlayers.has(p.id)?'':'off') + '" data-p="' + p.id + '"><span class="dot" style="background:' + p.color + '"></span>' + p.id + '</span>').join("");
+      pillsEl.querySelectorAll(".pill").forEach(el => {
+        el.onclick = () => { const id = el.dataset.p; if (activePlayers.has(id) && activePlayers.size > 1) activePlayers.delete(id); else activePlayers.add(id); renderPills(); drawCumChart(); };
+      });
+    }
+    renderPills();
+    document.querySelectorAll("#period-btns .btn").forEach(b => {
+      b.onclick = () => { document.querySelectorAll("#period-btns .btn").forEach(x => x.classList.remove("active")); b.classList.add("active"); activePeriod = b.dataset.period; hoverIdx = -1; drawCumChart(); };
+    });
+    const getFilteredGames = () => activePeriod === "all" ? GAMES : (activePeriod === "recent" ? GAMES.filter(g => +g.year >= 2023) : GAMES.filter(g => g.year === activePeriod));
+    const cssVar = n => getComputedStyle(document.body).getPropertyValue(n).trim();
+
+    let cumPointsX = [], cumSeries = [], cumGames = [];
+    function drawCumChart() {
+      const canvas = document.getElementById("cum-chart"), ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect(), W = rect.width, H = rect.height;
+      canvas.width = W*dpr; canvas.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+      cumGames = getFilteredGames(); if (!cumGames.length) return;
+      cumSeries = PLAYERS.filter(p => activePlayers.has(p.id)).map(p => {
+        let acc = 0;
+        return { ...p, vals: cumGames.map(g => { const r = g.ranking.find(x => x.player === p.id); if (r) acc = Math.round((acc + r.gain - 5)*100)/100; return acc; }) };
+      });
+      let minV = 0, maxV = 0;
+      cumSeries.forEach(s => s.vals.forEach(v => { if (v < minV) minV = v; if (v > maxV) maxV = v; }));
+      const m = Math.max(15, (maxV - minV) * 0.1);
+      minV = Math.floor((minV - m)/10)*10; maxV = Math.ceil((maxV + m)/10)*10;
+      const pad = { l:54, r:16, t:16, b:28 }, cw = W-pad.l-pad.r, ch = H-pad.t-pad.b;
+      const xOf = i => cumGames.length === 1 ? pad.l+cw/2 : pad.l + (i/(cumGames.length-1))*cw;
+      const yOf = v => pad.t + ch - ((v - minV)/(maxV - minV))*ch;
+      cumPointsX = cumGames.map((_, i) => xOf(i));
+      const border = cssVar("--border"), muted = cssVar("--muted"), text = cssVar("--text");
+      ctx.font = "11px -apple-system,BlinkMacSystemFont,sans-serif";
+      const step = (maxV - minV) > 250 ? 50 : ((maxV - minV) > 100 ? 25 : 10);
+      for (let v = Math.ceil(minV/step)*step; v <= maxV; v += step) {
+        const y = yOf(v); ctx.strokeStyle = v===0?muted:border; ctx.setLineDash(v===0?[4,4]:[]); ctx.lineWidth = v===0?1.2:1;
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W-pad.r, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(v+" €", pad.l-8, y);
+      }
+      let lastL = "";
+      cumGames.forEach((g, i) => {
+        const lbl = activePeriod==="all"||activePeriod==="recent" ? g.year : g.date.slice(0,5);
+        if (lbl !== lastL) { lastL = lbl; ctx.fillStyle = muted; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(lbl, Math.max(pad.l+16, Math.min(W-pad.r-16, xOf(i))), H-18); }
+      });
+      if (hoverIdx >= 0 && hoverIdx < cumGames.length) {
+        ctx.strokeStyle = muted; ctx.setLineDash([3,3]); ctx.beginPath(); ctx.moveTo(xOf(hoverIdx), pad.t); ctx.lineTo(xOf(hoverIdx), H-pad.b); ctx.stroke(); ctx.setLineDash([]);
+      }
+      cumSeries.forEach(s => {
+        ctx.beginPath(); s.vals.forEach((v, i) => { const x=xOf(i), y=yOf(v); if(i===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); });
+        ctx.strokeStyle = s.color; ctx.lineWidth = 2.4; ctx.lineJoin = "round"; ctx.stroke();
+        ctx.beginPath(); ctx.arc(xOf(s.vals.length-1), yOf(s.vals[s.vals.length-1]), 3.5, 0, Math.PI*2); ctx.fillStyle = s.color; ctx.fill();
+        if (hoverIdx >= 0 && hoverIdx < s.vals.length) {
+          ctx.beginPath(); ctx.arc(xOf(hoverIdx), yOf(s.vals[hoverIdx]), 5, 0, Math.PI*2); ctx.fillStyle = s.color; ctx.fill(); ctx.strokeStyle = text; ctx.lineWidth = 1.5; ctx.stroke();
+        }
+      });
+    }
+    const cumCanvas = document.getElementById("cum-chart"), cumTip = document.getElementById("cum-tip");
+    function handleCumHover(clientX) {
+      const rect = cumCanvas.getBoundingClientRect(), mx = clientX - rect.left;
+      let best = -1, bestD = Infinity;
+      cumPointsX.forEach((x, i) => { const d = Math.abs(x - mx); if (d < bestD) { bestD = d; best = i; } });
+      if (best === -1 || bestD > 45) { hoverIdx = -1; cumTip.style.display = "none"; drawCumChart(); return; }
+      hoverIdx = best; drawCumChart();
+      const g = cumGames[best], winner = g.ranking[0]?.player || "-";
+      const lines = cumSeries.map(s => ({ id:s.id, color:s.color, val:s.vals[best] })).sort((a,b)=>b.val-a.val)
+        .map(s => '<div style="display:flex;justify-content:space-between;gap:12px"><span><span class="dot" style="background:' + s.color + ';margin-right:5px"></span>' + s.id + '</span><b style="font-variant-numeric:tabular-nums">' + fmtEur(s.val) + '</b></div>').join("");
+      cumTip.innerHTML = '<div style="font-weight:700;margin-bottom:2px">#' + g.n + ' · ' + g.date + '</div><div style="color:var(--muted);font-size:.75rem;margin-bottom:6px">' + g.name + '<br/>🥇 ' + winner + '</div>' + lines;
+      cumTip.style.display = "block";
+      cumTip.style.left = Math.min(rect.width - cumTip.offsetWidth - 8, Math.max(8, cumPointsX[best] - cumTip.offsetWidth/2)) + "px";
+      cumTip.style.top = "8px";
+    }
+    cumCanvas.addEventListener("mousemove", e => handleCumHover(e.clientX));
+    cumCanvas.addEventListener("touchmove", e => { if (e.touches[0]) handleCumHover(e.touches[0].clientX); }, { passive:true });
+    cumCanvas.addEventListener("mouseleave", () => { hoverIdx = -1; cumTip.style.display = "none"; drawCumChart(); });
+
+    let sortCol = "net", sortDir = -1;
+    function renderStandings() {
+      const rows = [...STATS.rows].sort((a,b) => typeof a[sortCol]==="string" ? sortDir*a[sortCol].localeCompare(b[sortCol]) : sortDir*(a[sortCol]-b[sortCol]));
+      document.querySelectorAll("#standings-table th").forEach(th => { const b = th.textContent.replace(/ [▲▼]$/,""); th.textContent = th.dataset.col===sortCol ? b+(sortDir===-1?" ▼":" ▲") : b; });
+      document.querySelector("#standings-table tbody").innerHTML = rows.map(r => '<tr>' +
+        '<td><span class="dot" style="background:' + r.color + ';margin-right:8px"></span><b>' + r.player + '</b></td>' +
+        '<td>' + r.games + '</td><td><span class="badge b1">' + r.wins + '</span></td><td>' + r.winRate.toFixed(1) + ' %</td>' +
+        '<td><span class="badge b2">' + r.second + '</span></td><td>' + r.itm + '</td><td>' + r.itmRate.toFixed(1) + ' %</td>' +
+        '<td>' + r.last + '</td><td>' + r.avgRank.toFixed(2) + '</td><td>' + fmtPlainEur(r.gain) + '</td>' +
+        '<td class="' + (r.net>=0?'pos':'neg') + '">' + fmtEur(r.net) + '</td>' +
+        '<td class="' + (r.roi>=0?'pos':'neg') + '">' + (r.roi>=0?'+':'') + r.roi.toFixed(1) + ' %</td>' +
+        '<td>' + r.maxW + '</td><td>' + r.maxDry + '</td></tr>').join("");
+    }
+    document.querySelectorAll("#standings-table th").forEach(th => {
+      th.onclick = () => { const c = th.dataset.col; if (sortCol===c) sortDir*=-1; else { sortCol=c; sortDir=c==="avgRank"||c==="player"?1:-1; } renderStandings(); };
+    });
+    renderStandings();
+
+    let yrMode = "net";
+    document.getElementById("yr-net-btn").onclick = () => { yrMode="net"; document.getElementById("yr-net-btn").classList.add("active"); document.getElementById("yr-win-btn").classList.remove("active"); renderYearSection(); };
+    document.getElementById("yr-win-btn").onclick = () => { yrMode="wins"; document.getElementById("yr-win-btn").classList.add("active"); document.getElementById("yr-net-btn").classList.remove("active"); renderYearSection(); };
+    function renderYearSection() {
+      document.querySelector("#year-table thead").innerHTML = '<tr><th>Joueur</th>' + YEARS.map(y=>'<th>'+y+'</th>').join("") + '<th>Total</th></tr>';
+      document.querySelector("#year-table tbody").innerHTML = [...STATS.rows].sort((a,b)=>b.net-a.net).map(r => {
+        const cells = YEARS.map(y => yrMode==="net"
+          ? '<td class="' + ((r.byYearNet[y]||0)>0?'pos':((r.byYearNet[y]||0)<0?'neg':'')) + '">' + fmtEur(r.byYearNet[y]||0) + '</td>'
+          : '<td>' + ((r.byYearWins[y]||0)>0?'<span class="badge b1">'+r.byYearWins[y]+'</span>':'0') + '</td>').join("");
+        const tot = yrMode==="net" ? '<td class="' + (r.net>=0?'pos':'neg') + '"><b>' + fmtEur(r.net) + '</b></td>' : '<td><b>' + r.wins + '</b></td>';
+        return '<tr><td><span class="dot" style="background:' + r.color + ';margin-right:8px"></span><b>' + r.player + '</b></td>' + cells + tot + '</tr>';
+      }).join("");
+      const canvas = document.getElementById("year-chart"), ctx = canvas.getContext("2d");
+      const dpr = window.devicePixelRatio || 1, rect = canvas.getBoundingClientRect(), W = rect.width, H = rect.height;
+      canvas.width = W*dpr; canvas.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+      const pad = { l:48, r:12, t:14, b:26 }, cw = W-pad.l-pad.r, ch = H-pad.t-pad.b;
+      const minV = yrMode==="net"?-50:0, maxV = yrMode==="net"?65:10;
+      const yOf = v => pad.t + ch - ((v-minV)/(maxV-minV))*ch, y0 = yOf(0);
+      const border = cssVar("--border"), muted = cssVar("--muted");
+      ctx.font = "11px -apple-system,BlinkMacSystemFont,sans-serif";
+      (yrMode==="net"?[-40,-20,0,20,40,60]:[0,2,4,6,8,10]).forEach(t => {
+        const y = yOf(t); ctx.strokeStyle = t===0?muted:border; ctx.setLineDash(t===0?[4,4]:[]);
+        ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W-pad.r, y); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = muted; ctx.textAlign = "right"; ctx.textBaseline = "middle"; ctx.fillText(yrMode==="net"?t+" €":String(t), pad.l-6, y);
+      });
+      const gw = cw/YEARS.length, bw = Math.max(4, (gw*0.78)/PLAYERS.length);
+      YEARS.forEach((y, yi) => {
+        const gx = pad.l + yi*gw + gw*0.11;
+        PLAYERS.forEach((p, pi) => {
+          const st = STATS.rows.find(r => r.player === p.id), v = yrMode==="net" ? (st.byYearNet[y]||0) : (st.byYearWins[y]||0);
+          const by = yOf(v), top = Math.min(by, y0), bh = Math.max(v===0?0:2, Math.abs(by-y0));
+          ctx.fillStyle = p.color; ctx.fillRect(gx+pi*bw, top, bw-2, bh);
+        });
+        ctx.fillStyle = muted; ctx.textAlign = "center"; ctx.textBaseline = "top"; ctx.fillText(y, pad.l+yi*gw+gw/2, H-18);
+      });
+    }
+
+    const fYear = document.getElementById("filter-year"), fWin = document.getElementById("filter-winner"), searchEl = document.getElementById("search-input");
+    YEARS.forEach(y => fYear.innerHTML += '<option value="' + y + '">' + y + '</option>');
+    PLAYERS.forEach(p => fWin.innerHTML += '<option value="' + p.id + '">' + p.id + '</option>');
+    function renderHistory() {
+      const q = searchEl.value.trim().toLowerCase(), fy = fYear.value, fw = fWin.value;
+      const list = [...GAMES].reverse().filter(g => (!fy || g.year===fy) && (!fw || g.ranking[0]?.player===fw) && (!q || g.name.toLowerCase().includes(q) || g.date.includes(q)));
+      document.querySelector("#history-table tbody").innerHTML = list.map(g => {
+        const chips = g.ranking.map(r => '<span class="rank-chip ' + (r.rank===1?'r1':'') + '">' + (r.rank===1?'🥇 ':(r.rank===2?'🥈 ':r.rank+'. ')) + r.player + (r.gain>0?' ('+fmtPlainEur(r.gain)+')':'') + '</span>').join("");
+        return '<tr><td>#' + g.n + '</td><td>' + g.date + '</td><td style="text-align:left;white-space:normal;max-width:260px"><a href="' + g.url + '" target="_blank" rel="noopener">' + g.name + '</a></td><td style="text-align:left"><div class="rank-list">' + chips + '</div></td></tr>';
+      }).join("");
+    }
+    searchEl.oninput = renderHistory; fYear.onchange = renderHistory; fWin.onchange = renderHistory; renderHistory();
+
+    const themeBtn = document.getElementById("theme-btn");
+    themeBtn.onclick = () => { document.body.classList.toggle("light"); themeBtn.textContent = document.body.classList.contains("light") ? "🌙 Mode sombre" : "☀️ Mode clair"; drawCumChart(); renderYearSection(); };
+    window.addEventListener("resize", () => { drawCumChart(); renderYearSection(); });
+    drawCumChart(); renderYearSection();
+  </script>
+</body>
+</html>
